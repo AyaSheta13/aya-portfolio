@@ -123,11 +123,12 @@
     <i class="a" style="left:104%;top:40%" data-w=".9" data-k=".3"></i>
     <div class="intro">
       <h2>Practice yarn</h2>
-      <p class="lead">Small Android apps I wrote while I was learning Kotlin and Compose. Each one left something here to play with.</p>
+      <p class="lead">Small Android apps I wrote while I was learning Kotlin and Compose. Tap a phone to walk through its real screens.</p>
     </div>
     <div class="toys">
       <article class="toy rps">
         <h3>RPS Game</h3>
+        <button class="mini" aria-label="RPS Game: show the next screen"><img src="assets/rps-home.webp" width="480" height="949" alt="RPS Game home, with match length and opponent" loading="lazy" class="on"><img src="assets/rps-move.webp" width="480" height="949" alt="Choosing rock, paper or scissors against the computer" loading="lazy"><img src="assets/rps-result.webp" width="480" height="949" alt="The winner and the history of each round" loading="lazy"></button>
         <p class="duel" id="duel" aria-live="polite">Your move</p>
         <div class="row" id="moves"><button data-m="0">Rock</button><button data-m="1">Paper</button><button data-m="2">Scissors</button></div>
         <p>Rock, paper, scissors in rounds. I practiced MVVM, use cases and Dagger Hilt.</p>
@@ -135,13 +136,15 @@
       </article>
       <article class="toy caf">
         <h3>Caffine</h3>
-        <div class="cup" id="cup" aria-hidden="true"><i></i></div>
-        <div class="row" id="sizes"><button data-s=".34">Low</button><button data-s=".6">Medium</button><button data-s=".88">High</button></div>
+        <button class="mini" aria-label="Caffine: show the next screen"><img src="assets/caffine-welcome.webp" width="480" height="991" alt="Caffine welcome screen with a ghost holding coffee" loading="lazy" class="on"><img src="assets/caffine-pick.webp" width="480" height="991" alt="Choosing a coffee" loading="lazy"><img src="assets/caffine-small.webp" width="480" height="991" alt="A small cup, 150 ml" loading="lazy"><img src="assets/caffine-medium.webp" width="480" height="991" alt="A medium cup, 200 ml" loading="lazy"><img src="assets/caffine-large.webp" width="480" height="991" alt="A large cup, 400 ml" loading="lazy"><img src="assets/caffine-brewing.webp" width="480" height="991" alt="The coffee is almost done" loading="lazy"><img src="assets/caffine-ready.webp" width="480" height="991" alt="The coffee is ready" loading="lazy"></button>
+        <p class="duel">Pick your cup</p>
+        <div class="row" id="sizes"><button data-s="2" aria-pressed="false">Small</button><button data-s="3" aria-pressed="false">Medium</button><button data-s="4" aria-pressed="false">Large</button></div>
         <p>A coffee picker full of motion. I practiced Compose animation, following the Compose Unlimited course.</p>
         <a href="https://github.com/AyaSheta13/Caffine">Caffine on GitHub</a>
       </article>
       <article class="toy memo">
         <h3>NotesApp</h3>
+        <button class="mini" aria-label="NotesApp: show the next screen"><img src="assets/notes-list.webp" width="480" height="949" alt="A list of notes" loading="lazy" class="on"><img src="assets/notes-edit.webp" width="480" height="949" alt="Editing a note" loading="lazy"><img src="assets/notes-empty.webp" width="480" height="949" alt="The empty state, before the first note" loading="lazy"></button>
         <textarea id="memo" maxlength="160" aria-label="Write a note" placeholder="Write a note. It will still be here next time."></textarea>
         <p>Notes that stay on the phone. I practiced Room, repositories and navigation.</p>
         <a href="https://github.com/AyaSheta13/NotesApp">NotesApp on GitHub</a>

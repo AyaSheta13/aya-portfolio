@@ -211,11 +211,12 @@
     if (d === 1) you++; if (d === 2) site++;
     q('#duel').textContent = `I chose ${names[r].toLowerCase()}.\n${['A tie', 'You win', 'I win'][d]}\n${you} : ${site}`;
   };
-  q('#sizes').onclick = e => {
-    if (!e.target.dataset.s) return;
-    q('#cup').style.setProperty('--fill', e.target.dataset.s);
-    for (const b of q('#sizes').children) { b.classList.toggle('on', b === e.target); b.setAttribute('aria-pressed', b === e.target); }
+  const show = (phone, n) => {
+    [...phone.children].forEach((im, i) => im.classList.toggle('on', i === n));
+    if (phone.parentNode.matches('.caf')) for (const b of q('#sizes').children) { const on = +b.dataset.s === n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
   };
+  for (const phone of document.querySelectorAll('.mini')) phone.onclick = () => show(phone, ([...phone.children].findIndex(i => i.matches('.on')) + 1) % phone.children.length);
+  q('#sizes').onclick = e => { if (e.target.dataset.s) show(q('.caf .mini'), +e.target.dataset.s); };
   const memo = q('#memo');
   try { memo.value = localStorage.getItem('memo') || ''; } catch {}
   memo.oninput = () => { try { localStorage.setItem('memo', memo.value); } catch {} };

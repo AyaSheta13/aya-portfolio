@@ -77,11 +77,11 @@ nav a:hover { text-decoration: underline; text-decoration-color: var(--red); tex
 .toys { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; padding: 0 var(--pad); align-items: start; }
 .toy { padding: 26px; display: flex; flex-direction: column; min-height: 440px; } .toy h3 { font-size: 40px; } .toy p { font-size: 16px; line-height: 1.5; margin: 18px 0 12px; } .toy > a { margin-top: auto; font-weight: 600; padding: 8px 0; align-self: start; }
 .rps { background: #22304f; rotate: -1.2deg; } .caf { background: #f3e4d2; color: #35200f; translate: 0 34px; } .memo { background: #f0c3bb; color: #4a1a2a; rotate: 1.4deg; }
-.toy .duel { font: 400 34px/1.1 var(--show); height: 130px; margin: 14px 0; display: grid; place-content: center; text-align: center; white-space: pre-line; }
-.row { display: flex; gap: 8px; } .row button { flex: 1; min-height: 46px; padding: 4px; border: 2px solid; border-radius: 2px; background: none; color: inherit; font: 600 14px var(--text); cursor: pointer; } .row button:hover, .row .on { background: rgb(128 128 128 / .3); }
-.cup { height: 130px; width: 104px; margin: 14px auto; border: 5px solid #35200f; border-top: 0; border-radius: 4px 4px 34px 34px; overflow: hidden; position: relative; }
-.cup i { position: absolute; inset: 0; background: #7a4320; border-top: 9px solid #c99a68; translate: 0 calc(100% - var(--fill, .34) * 100%); transition: translate .9s cubic-bezier(.3, 1.5, .5, 1); }
-.memo textarea { height: 192px; margin-top: 14px; border: 0; padding: 0 2px; resize: none; color: inherit; font: 400 18px/32px var(--text); background: repeating-linear-gradient(#0000 0 30px, rgb(74 26 42 / .35) 30px 32px); } .memo textarea::placeholder { color: inherit; opacity: .8; }
+.toy .duel { font: 400 26px/1.1 var(--show); height: 92px; margin: 8px 0; display: grid; place-content: center; text-align: center; white-space: pre-line; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; } .row button { flex: 1 0 auto; min-height: 46px; padding: 4px 8px; border: 2px solid; border-radius: 2px; background: none; color: inherit; font: 600 14px var(--text); cursor: pointer; } .row button:hover, .row .on { background: rgb(128 128 128 / .3); }
+.mini { display: block; position: relative; width: min(100%, 230px); margin: 20px auto 4px; padding: 0; border: 7px solid #17100d; border-radius: 28px; background: #17100d; overflow: hidden; cursor: pointer; transition: transform .35s; box-shadow: 0 22px 34px -12px rgb(20 5 15 / .5); } .mini:hover { transform: translateY(-6px) rotate(-1.5deg); }
+.mini img { width: 100%; border-radius: 20px; } .mini img + img { position: absolute; inset: 0; height: 100%; } .mini img { opacity: 0; transform: translateX(12%); transition: opacity .35s, transform .35s; } .mini img.on { opacity: 1; transform: none; }
+.memo textarea { height: 128px; margin-top: 22px; border: 0; padding: 0 2px; resize: none; color: inherit; font: 400 18px/32px var(--text); background: repeating-linear-gradient(#0000 0 30px, rgb(74 26 42 / .35) 30px 32px); } .memo textarea::placeholder { color: inherit; opacity: .8; }
 
 /* The clothesline */
 .design { --b: #1b2352; }

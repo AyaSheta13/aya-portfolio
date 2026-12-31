@@ -10,7 +10,7 @@ In my photo I am wearing a red scarf by the sea. On this site the scarf leaves t
 | WorkSim | A walk through a day at a virtual office, moved by your scroll |
 | PULSE | Be the sensor: move up and down and it counts your reps |
 | Popcorn Time | Pop some corn |
-| Practice yarn | Three small apps from when I was learning, each with something to play with |
+| Practice yarn | Three small apps from when I was learning, with their real screens |
 | Design | Screens pinned to the scarf, and Baytna, a house whose lights go out as the money runs out |
 | Games | A night arcade, and Ride the Wind, a 30 second game |
 | About | Wet paper you can paint on, and my CV |
