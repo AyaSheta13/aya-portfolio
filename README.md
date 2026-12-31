@@ -16,6 +16,10 @@ In my photo I am wearing a red scarf by the sea. On this site the scarf leaves t
 | About | Wet paper you can paint on, and my CV |
 | Contact | A letter with blanks to fill, sent from your own Gmail |
 
+## A page for every project
+
+The pages in `work/` tell each project's story in everyday words, for people who do not open GitHub: what it is, who it is for, what I did, where it stands, and a walk through its real screens. The English pages end in `.html` and the Arabic ones in `-ar.html`. They share `project.css` and `project.js`.
+
 ## How it is made
 
 Plain HTML, CSS and JavaScript, with no framework and no build step. The scarf is one ribbon drawn in WebGL (`scarf.js`). Everything else is in `main.js`. Animations calm down for people who ask for reduced motion.
