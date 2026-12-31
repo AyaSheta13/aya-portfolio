@@ -23,7 +23,7 @@ window.Scarf = (() => {
       float a=smoothstep(1.,edge,av);
       // Fringe
       if(left<74.){ float st=abs(fract(px/7.5+.35*sin(left*.07+floor(px/7.5)*2.1))-.5)*2.; a*=mix(1.,smoothstep(.95,.45,st),smoothstep(74.,66.,left))*smoothstep(0.,6.,left-14.*hash(vec2(floor(px/7.5),3.))); }
-      float knit=smoothstep(90.,460.,s);               // smooth like the photo first, then knitted
+      float knit=smoothstep(1.4*w,7.*w,s);               // smooth like the photo first, then knitted
       // Folds, lit from the upper left
       float e=.04, sl=(fold(v+e,s)-fold(v-e,s))/(2.*e);
       float sl2=(fold(v,s+6.)-fold(v,s-6.))*.9;
@@ -36,7 +36,7 @@ window.Scarf = (() => {
       vec3 deep=vec3(.17,.012,.035), red=vec3(.62,.03,.075), hi=vec3(.82,.16,.18);
       vec3 col=mix(deep,red,smoothstep(.12,.82,light)); col=mix(col,hi,smoothstep(.86,1.35,light)*.6);
       col*=mix(1.,.82,night); 
-      a*=smoothstep(0.,190.,s);
+      a*=smoothstep(0.,1.6*w,s);
       gl_FragColor=vec4(col*a,a);
     }`;
   const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };

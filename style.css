@@ -39,7 +39,7 @@ nav { position: absolute; z-index: 5; top: 20px; left: var(--pad); display: flex
 nav a { text-decoration: none; font-weight: 400; font-size: 16px; padding: 10px 0; }
 nav a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
 .portrait { position: absolute; z-index: 1; right: 0; bottom: 0; width: min(78svh, 50vw, 830px); }
-.portrait img { width: 100%; -webkit-mask: linear-gradient(#000 80%, #0000 99%); mask: linear-gradient(#000 80%, #0000 99%); }
+.portrait img { width: 100%; -webkit-mask: linear-gradient(#000 70%, #000e 78%, #000b 85%, #0006 92%, #0002 97%, #0000); mask: linear-gradient(#000 70%, #000e 78%, #000b 85%, #0006 92%, #0002 97%, #0000); }
 .hello { position: absolute; z-index: 3; left: var(--pad); bottom: 7vh; width: min(34vw, 460px); }
 .hello h1 { font-size: clamp(54px, 6.4vw, 104px); }
 .hello p { font-size: clamp(18px, 1.5vw, 22px); font-weight: 400; line-height: 1.45; margin: 12px 0 0; }
