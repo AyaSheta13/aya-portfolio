@@ -168,5 +168,5 @@ dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; margin: 54p
 @media (min-width: 761px) { [dir=rtl] .hello { bottom: 14vh; } }
 [dir=rtl] .btn { margin: 6px 0 6px 6px; } [dir=rtl] .direct button { margin: 0 -14px 0 0; }
 [dir=rtl] .rep { margin: 0 5vw 0 0; } [dir=rtl] .en { direction: ltr; text-align: right; }
-@media (max-width: 760px) { [dir=rtl] .rep { margin: 0; } [dir=rtl] .portrait { --up: max(29svh, 250px); } [dir=rtl] .hello h1 { line-height: 1.05; } [dir=rtl] .about { padding-bottom: 46vh; } }
+@media (max-width: 760px) { [dir=rtl] .rep { margin: 0; } [dir=rtl] .portrait { --up: max(29svh, 250px); } [dir=rtl] .hello h1 { line-height: 1.05; } .about { padding-bottom: 46vh; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
