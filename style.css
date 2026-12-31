@@ -34,6 +34,7 @@ section, .hero, .contact { position: relative; }
 .mist.two { top: 44%; animation-duration: 27s; animation-direction: alternate-reverse; opacity: .7; }
 @keyframes drift { from { transform: translateX(-14%); } to { transform: translateX(14%); } }
 .aya { position: absolute; z-index: 1; left: 3vw; top: 4vh; margin: 0; max-width: none; font: 400 min(44vw, 66vh)/1 var(--show); color: #fff; opacity: .82; }
+@media (min-width: 1101px) { .aya { left: 35vw; right: calc(min(78svh, 50vw, 830px) * .88); top: 11vh; text-align: center; font-size: min(31vw, 64vh); } }
 nav { position: absolute; z-index: 5; top: 20px; left: var(--pad); display: flex; flex-wrap: wrap; gap: 2px 26px; }
 nav a { text-decoration: none; font-weight: 400; font-size: 16px; padding: 10px 0; }
 nav a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
@@ -145,8 +146,8 @@ dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; margin: 54p
   body { font-size: 16px; }
   .hero { min-height: 640px; } main { overflow-x: clip; }
   nav { gap: 0 18px; right: var(--pad); } nav a { font-size: 15px; }
-  .aya { top: 104px; left: 0; right: 0; text-align: center; font-size: min(46vw, 21svh); } .aya span { display: inline; }
-  .portrait { --up: max(23svh, 212px); width: min(94vw, calc((100svh - var(--up) - 196px) / 1.236)); right: 0; bottom: var(--up); }
+  .aya { top: 98px; left: 0; right: 0; text-align: center; font-size: min(38vw, 17svh); } .aya span { display: inline; }
+  .portrait { --up: max(23svh, 212px); width: min(94vw, calc((100svh - var(--up) - 212px) / 1.236)); right: 0; bottom: var(--up); }
   .shore { background: linear-gradient(#0000 0 34%, #8b9cae 34.2%, #a3b0bd 39%, #c3c6c9 42%, #c0bbb7 78%, #0000); }
   .hello { width: auto; right: var(--pad); bottom: 2svh; } .hello p { font-size: 17px; margin-top: 6px; } .hello .go { margin-top: 8px; }
   .tour { --fw: 84vw; } .notes { padding-bottom: 14vh; } .told { flex-direction: column; align-items: center; min-height: 100px; } .steps { display: grid; grid-template-columns: repeat(3, 1fr); } .steps button { padding: 0 4px; }
