@@ -148,7 +148,7 @@
   const MAIL = 'ayasheta959@gmail.com';
   $('#letter').addEventListener('submit', e => {
     e.preventDefault(); const d = new FormData(e.target), q = encodeURIComponent, topic = d.get('topic');
-    const su = q(say(`About ${topic}, from ${d.get('name')}`, `بخصوص: ${topic}، من ${d.get('name')}`)), body = q(`${say('Dear Aya,', 'عزيزتي آية،')}\r\n\r\n${d.get('text')}\r\n\r\n${d.get('name')}`);
+    const su = q(say(`About ${topic}, from ${d.get('name')}`, `بخصوص: ${topic}، من ${d.get('name')}`)), body = q(`${say('Dear Aya,', 'آية،')}\r\n\r\n${d.get('text')}\r\n\r\n${d.get('name')}`);
     Scarf.gust(2);
     if (matchMedia('(pointer: coarse)').matches) location.href = `mailto:${MAIL}?subject=${su}&body=${body}`;
     else window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${su}&body=${body}`, '_blank', 'noopener');

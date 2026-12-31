@@ -127,7 +127,7 @@ dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; margin: 54p
 
 /* The letter */
 .contact { padding: 22vh var(--pad) 40px; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 9vh; --b: var(--red); }
-#letter { position: relative; z-index: 3; width: min(100%, 860px); }
+#letter { position: relative; z-index: 3; width: min(100%, 860px); } @media (min-width: 761px) { #letter { width: min(62vw, 860px); } }   /* the scarf falls beside it */
 .fill { font-size: clamp(23px, 2.7vw, 38px); line-height: 1.75; font-weight: 400; max-width: none; margin-top: 20px; }
 #letter input, #letter select, #letter textarea { font: inherit; color: var(--red); background: none; border: 0; border-bottom: 3px solid var(--red); border-radius: 0; padding: 0 4px; max-width: 100%; }
 #letter input { width: 9.5em; } #letter ::placeholder { color: var(--red); opacity: .72; }
