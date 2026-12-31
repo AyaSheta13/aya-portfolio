@@ -80,15 +80,28 @@
   const fans = $$('img', fan);
   const spread = () => { const r = fan.getBoundingClientRect(), k = calm ? 1 : clamp((innerHeight - r.top) / (innerHeight * .85)); fans.forEach((im, i) => { im.style.transform = `rotate(${[-15, 15, 0][i] * k}deg) translateY(${(1 - k) * 160}px)`; }); };
 
-  /* ---------- The clothesline swings ---------- */
-  const line = $('#line'), hung = $$('figure', line).map((el, i) => ({ el, a: 0, v: 0, i }));
-  let lastX = 0, lastS = scrollY, grab = null;
-  line.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { grab = { x: e.clientX, s: line.scrollLeft }; line.setPointerCapture(e.pointerId); } });
-  line.addEventListener('pointermove', e => { if (grab) line.scrollLeft = grab.s - (e.clientX - grab.x) * 1.3; });
-  for (const n of ['pointerup', 'pointercancel']) line.addEventListener(n, () => { grab = null; });
-  if (!calm) watch(line, t => {
-    const dx = line.scrollLeft - lastX, ds = scrollY - lastS; lastX = line.scrollLeft; lastS = scrollY;
-    for (const f of hung) { f.v += -f.a * .022 + clamp(dx, -40, 40) * .035 + clamp(ds, -50, 50) * .012 * (f.i % 2 ? 1 : -1) + Math.sin(t / 900 + f.i * 1.4) * .012; f.v *= .965; f.a += f.v; f.el.style.transform = `rotate(${clamp(f.a, -17, 17).toFixed(2)}deg)`; }
+  /* ---------- Through my glasses ---------- */
+  const look = $('#look'), real = $('#real'), specs = $('#specs'), LENS = [
+    'M22 14H172Q184 14 183 28L174 96Q171 116 150 116H54Q32 116 28 96L12 28Q10 14 22 14Z', 'M228 14H378Q390 14 388 28L372 96Q368 116 346 116H250Q229 116 226 96L217 28Q216 14 228 14Z'].map(d => d.match(/[A-Z]|[\d.]+/g));
+  let want = null, at = null, touched = false, seen = '';
+  // The same lens outline, moved and scaled to where the glasses are
+  const lens = (cmds, x, y, k) => { let up = '', flip = 0; return cmds.map(c => { if (/[A-Z]/.test(c)) { up = c; flip = 0; return c; } const isX = up === 'H' || !(flip++ % 2); return (isX ? x + c * k : y + c * k).toFixed(1); }).join(' '); };
+  const wear = (x, y) => {
+    const W = look.clientWidth, H = look.clientHeight, gw = innerWidth < 760 ? W * .8 : clamp(W * .38, 330, 560), k = gw / 400;
+    x = clamp(x, 0, W); y = clamp(y, 0, H); const X = x - gw / 2, Y = y - 65 * k;
+    look.style.setProperty('--gw', gw + 'px'); specs.style.transform = `translate(${X}px, ${Y}px)`;
+    real.style.clipPath = `path("${LENS.map(l => lens(l, X, Y, k)).join(' ')}")`;
+    const near = $$('img', real).map(i => [Math.hypot(Math.max(0, Math.abs(i.offsetLeft + i.offsetWidth / 2 - x) - i.offsetWidth / 2), Math.max(0, Math.abs(i.offsetTop + i.offsetHeight / 2 - y) - i.offsetHeight / 2)), i.dataset.n]).sort((a, b) => a[0] - b[0])[0][1];
+    if (near !== seen && !look.matches('.all')) $('#seen').textContent = seen = near;
+  };
+  const aimAt = e => { const b = look.getBoundingClientRect(); touched = true; want = { x: e.clientX - b.left, y: e.clientY - b.top }; if (calm) wear(want.x, want.y); };
+  look.addEventListener('pointermove', aimAt); look.addEventListener('pointerdown', aimAt);
+  look.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); touched = true; want = { x: clamp((want || at).x + d[0] * 50, 0, look.clientWidth), y: clamp((want || at).y + d[1] * 50, 0, look.clientHeight) }; if (calm) { at = want; wear(want.x, want.y); } });
+  $('#off').addEventListener('click', e => { const on = look.classList.toggle('all'); e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Back to the glasses' : 'Show it all'; $('#seen').textContent = on ? 'WorkSim, PULSE and Baytna' : seen; });
+  const rest = () => { const W = look.clientWidth, H = look.clientHeight; at = want = { x: W * .3, y: H * .5 }; wear(at.x, at.y); };
+  if (!calm) watch(look, t => {
+    if (!at) return; if (!touched) want = { x: look.clientWidth * (.5 + .36 * Math.sin(t / 3800 - .6)), y: look.clientHeight * (.5 + .14 * Math.sin(t / 2300)) };
+    at = { x: mix(at.x, want.x, .16), y: mix(at.y, want.y, .16) }; wear(at.x, at.y);
   });
 
   /* ---------- Baytna: spend, and the lights go down ---------- */
@@ -107,61 +120,12 @@
   const themes = $$('.themes button');
   for (const b of themes) b.addEventListener('click', () => { themes.forEach(o => o.setAttribute('aria-pressed', o === b)); const im = $('#theme'); im.src = `assets/baytna-${b.dataset.t}.webp`; im.alt = `Baytna home screen, ${b.textContent}`; });
 
-  /* ---------- Games ---------- */
-  const GAMES = [
-    { n: 'How To Train Your AI', s: ['train-robot', 'train-drift', 'train-route', 'train-lab'], u: 'HowToTrainYourAI-Game', t: 'You lose your job to AI. Then your grandfather leaves you an old house, with a clumsy robot inside.', m: 'Teach it to walk, to save energy and to plan. How well you train it changes the story. Made in a team with Unity 6: I worked on the game UI, the dialogue screens, the house environment and the third mini-game.' },
-    { n: 'Galaxy Strike', s: ['galaxy-strike-3', 'galaxy-strike-1', 'galaxy-strike-2'], u: 'galaxy-strike', t: 'A rail shooter with enemy waves and radio chatter.', m: 'The whole flight is directed on a Unity timeline. It began as a learning project and uses licensed art packs.' },
-    { n: 'Royal Run', s: ['royal-run-1', 'royal-run-2'], u: 'royal-run', t: 'A king, a road that builds itself, and a clock.', m: 'Apples make him faster, and every barrel costs time. It began as a learning project and uses licensed art packs.' },
-    { n: 'Rocket Boost', s: ['rocket-boost-1', 'rocket-boost-2'], u: 'rocket-boost', t: 'Three levels of thrust against gravity.', m: 'Touch nothing but the landing pad. It began as a learning project and uses licensed art packs.' }
-  ];
-  const shelf = $('#shelf'), bg = $('#bg'); let game = 0, pic = 0;
-  shelf.innerHTML = GAMES.map((g, i) => `<button aria-pressed="${!i}"><img src="assets/${g.s[0]}.webp" alt="" loading="lazy">${g.n}</button>`).join('');
-  function scene(first) {
-    const g = GAMES[game], d = document.createElement('div'); d.style.backgroundImage = `url(assets/${g.s[pic]}.webp)`; bg.append(d);
-    if (!calm) { if (!first) d.animate([{ clipPath: 'circle(0 at 20% 90%)' }, { clipPath: 'circle(150% at 20% 90%)' }], { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' }); d.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09) translateX(-2%)' }], { duration: 14000, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' }); }
-    setTimeout(() => { while (bg.children.length > 1 && bg.firstChild !== d) bg.firstChild.remove(); }, calm ? 0 : 950);
-  }
-  function choose(i, first) {
-    game = i; pic = 0; const g = GAMES[i]; [...shelf.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-    $('#gname').textContent = g.n; $('#gtext').textContent = g.t; $('#gmore').textContent = g.m; $('#glink').href = 'https://github.com/AyaSheta13/' + g.u;
-    scene(first); if (!first && !calm) { blow($('#gname')); Scarf.gust(.8); }
-  }
-  [...shelf.children].forEach((b, i) => b.addEventListener('click', () => { choose(i); if (innerWidth < 760) $('.play').scrollIntoView({ block: 'start' }); }));
-  $('#gnext').addEventListener('click', () => { pic = (pic + 1) % GAMES[game].s.length; scene(); });
-  choose(0, true);
-
-  /* ---------- Ride the wind ---------- */
-  const gc = $('#sky-game'), fly = $('#fly'), keys = {};
-  let gg, GW, GH, tail, lights = [], sparks = [], aim, on = false, ends = 0, score = 0, len = 26, best = 0, gx = 0, prevT = 0;
-  try { best = +localStorage.getItem('lights') || 0; } catch {} $('#best').textContent = best;
-  const light = x => ({ x: x ?? GW + 30, y: 30 + Math.random() * (GH - 60), r: 5 + Math.random() * 4, p: Math.random() * 6, v: 70 + Math.random() * 90 });
-  const gameSize = () => { gg = fit(gc); GW = gc.clientWidth; GH = gc.clientHeight; aim = { x: GW * .55, y: GH * .5 }; tail = Array.from({ length: 90 }, (_, i) => ({ x: GW * .55 - i * 7, y: GH * .5 })); lights = Array.from({ length: 11 }, () => light(Math.random() * GW)); };
-  const steer = e => { const b = gc.getBoundingClientRect(); aim = { x: e.clientX - b.left, y: e.clientY - b.top }; };
-  gc.addEventListener('pointermove', steer);
-  const go = () => { on = true; score = 0; len = 26; ends = performance.now() + 30000; $('#score').textContent = 0; fly.textContent = 'Flying'; gc.focus({ preventScroll: true }); };
-  fly.addEventListener('click', go); gc.addEventListener('pointerdown', e => { steer(e); if (!on) go(); });
-  gc.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) { e.preventDefault(); keys[e.key] = 1; if (!on) go(); } }); gc.addEventListener('keyup', e => { delete keys[e.key]; }); gc.addEventListener('blur', () => { for (const k in keys) delete keys[k]; });
-  watch(gc, now => {
-    if (!gg) return; const dt = Math.min(.05, (now - prevT) / 1000); prevT = now; if (calm && !on) { if (gc.still) return; gc.still = 1; }
-    const k = 430 * dt; aim.x = clamp(aim.x + ((keys.ArrowRight || 0) - (keys.ArrowLeft || 0)) * k, 0, GW); aim.y = clamp(aim.y + ((keys.ArrowDown || 0) - (keys.ArrowUp || 0)) * k, 0, GH);
-    if (!on) aim = { x: GW * (.55 + .2 * Math.sin(now / 1900)), y: GH * (.5 + .28 * Math.sin(now / 1100)) };
-    gx += dt * 60;
-    const q = gg.createLinearGradient(0, 0, 0, GH); q.addColorStop(0, '#0a1322'); q.addColorStop(.72, '#24405c'); q.addColorStop(1, '#5b6f86'); gg.fillStyle = q; gg.fillRect(0, 0, GW, GH);
-    gg.fillStyle = '#f7ead0'; gg.beginPath(); gg.arc(GW * .82, GH * .2, GH * .07, 0, 7); gg.fill();
-    [[.8, 26, .35, '#1a3049'], [.88, 18, .8, '#12233a']].forEach(([y, a, s, c]) => { gg.fillStyle = c; gg.beginPath(); gg.moveTo(0, GH); for (let x = 0; x <= GW + 12; x += 12) gg.lineTo(x, GH * y + Math.sin((x + gx * s) / 95) * a + Math.sin((x + gx * s) / 37) * a * .25); gg.lineTo(GW, GH); gg.fill(); });
-    const h = tail[0]; h.x += (aim.x - h.x) * Math.min(1, dt * 6.5); h.y += (aim.y - h.y) * Math.min(1, dt * 6.5);
-    for (let i = 1; i < tail.length; i++) { const a = tail[i - 1], b = tail[i]; b.x -= 75 * dt; b.y += Math.sin(now / 210 - i * .42) * .55; const d = Math.hypot(b.x - a.x, b.y - a.y) || 1; b.x = a.x + (b.x - a.x) / d * 7; b.y = a.y + (b.y - a.y) / d * 7; }
-    for (let i = 0; i < lights.length; i++) {
-      const l = lights[i]; l.x -= l.v * dt; l.p += dt * 4; const R = l.r + Math.sin(l.p);
-      const w = gg.createRadialGradient(l.x, l.y, 0, l.x, l.y, R * 4.5); w.addColorStop(0, '#fff6d8'); w.addColorStop(.2, 'rgba(255,207,122,.85)'); w.addColorStop(1, 'rgba(255,207,122,0)'); gg.fillStyle = w; gg.beginPath(); gg.arc(l.x, l.y, R * 4.5, 0, 7); gg.fill();
-      if (Math.hypot(l.x - h.x, l.y - h.y) < 32) { if (on) { $('#score').textContent = ++score; len = Math.min(tail.length, len + 2); } for (let j = 0; j < 9; j++) sparks.push({ x: l.x, y: l.y, vx: Math.random() * 200 - 100, vy: Math.random() * 200 - 100, t: .5 }); lights[i] = light(); } else if (l.x < -40) lights[i] = light();
-    }
-    const n = Math.round(len), half = i => 11 * Math.min(1, .45 + i / 7) * (.72 + .28 * Math.cos(i * .33 - now / 330));
-    for (let i = n - 2; i >= 0; i--) { const a = tail[i], b = tail[i + 1], ang = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2, A = half(i), B = half(i + 1), c = Math.cos(ang), s = Math.sin(ang), lit = Math.sin(i * .33 - now / 330); gg.fillStyle = gg.strokeStyle = `hsl(350 ${72 + lit * 6}% ${35 + lit * 9 + (i % 2) * 2}%)`; gg.lineWidth = 1; gg.beginPath(); gg.moveTo(a.x + c * A, a.y + s * A); gg.lineTo(b.x + c * B, b.y + s * B); gg.lineTo(b.x - c * B, b.y - s * B); gg.lineTo(a.x - c * A, a.y - s * A); gg.closePath(); gg.fill(); gg.stroke(); }
-    const e = tail[n - 1], f = tail[n - 3], ea = Math.atan2(e.y - f.y, e.x - f.x); gg.strokeStyle = '#a3132b'; gg.lineWidth = 2; for (let j = -3; j <= 3; j++) { gg.beginPath(); gg.moveTo(e.x - Math.sin(ea) * j * 3, e.y + Math.cos(ea) * j * 3); gg.lineTo(e.x - Math.sin(ea) * j * 4 + Math.cos(ea) * 14, e.y + Math.cos(ea) * j * 4 + Math.sin(ea) * 14); gg.stroke(); }
-    sparks = sparks.filter(p => (p.t -= dt) > 0); for (const p of sparks) { p.x += p.vx * dt; p.y += p.vy * dt; gg.fillStyle = `rgba(255,225,160,${p.t * 2})`; gg.fillRect(p.x, p.y, 3, 3); }
-    if (on) { const left = ends - now; gg.fillStyle = '#ffcf7a'; gg.fillRect(0, 0, GW * clamp(left / 30000), 6); if (left <= 0) { on = false; fly.textContent = 'Fly again'; if (score > best) { best = score; $('#best').textContent = best; try { localStorage.setItem('lights', best); } catch {} } } }
-  });
+  /* ---------- Games: four small screens ---------- */
+  const big = $('#big'), bigv = $('#bigv'), tvs = $$('.screen video');
+  const onAir = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !calm) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .3 });
+  tvs.forEach(v => onAir.observe(v));
+  for (const b of $$('.screen')) b.addEventListener('click', () => { const v = $('video', b); bigv.src = v.src; bigv.poster = v.poster; big.showModal(); bigv.play().catch(() => {}); });
+  $('#shut').addEventListener('click', () => big.close()); big.addEventListener('click', e => { if (e.target === big) big.close(); }); big.addEventListener('close', () => { bigv.pause(); });
 
   /* ---------- Wet paper ---------- */
   const pc = $('#paint'), about = $('#about'), INKS = [[163, 19, 43], [110, 137, 168], [214, 150, 110], [70, 60, 90]];
@@ -191,7 +155,7 @@
   let w = 0;
   function layout() {
     measure(); Scarf.layout();
-    if (innerWidth !== w) { w = innerWidth; wg = fit(wave); kg = fit(kc); gameSize(); wash(); }
+    if (innerWidth !== w) { w = innerWidth; wg = fit(wave); kg = fit(kc); rest(); wash(); }
     scroll();
   }
   let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; scroll(); }); }, { passive: true });

@@ -30,9 +30,9 @@ window.Scarf = (() => {
       // Fine stockinette, each stitch a soft leaning loop
       vec2 c=vec2(px/9.6, s/8.); float m=abs(fract(c.x)-.5)*2.;
       float r=fract(c.y+m*.62); float stitch=smoothstep(0.,.35,r)*smoothstep(1.,.6,r)*smoothstep(0.,.28,m)*smoothstep(1.02,.7,m);
-      light*=.66+.44*stitch;
+      light*=.8+.24*stitch;
       light*=.93+.14*noise(vec2(px*.9,s*.9));          // wool
-      vec3 deep=vec3(.17,.012,.035), red=vec3(.56,.055,.095), hi=vec3(.80,.24,.23);
+      vec3 deep=vec3(.17,.012,.035), red=vec3(.62,.03,.075), hi=vec3(.82,.16,.18);
       vec3 col=mix(deep,red,smoothstep(.12,.82,light)); col=mix(col,hi,smoothstep(.86,1.35,light)*.6);
       col*=mix(1.,.82,night); 
       a*=smoothstep(0.,130.,s);
@@ -85,7 +85,7 @@ window.Scarf = (() => {
   }
 
   function draw(now) {
-    const t = calm.matches ? 0 : now / 1000, top = scrollY, M = 420;
+    const t = calm.matches ? 0 : now / 2600, top = scrollY, M = 420;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     const v = [], idx = []; let n = 0, prevIn = false;
     const P = i => {                              // where stitch row i is right now
@@ -97,7 +97,7 @@ window.Scarf = (() => {
       const p = pts[i], y = p.y - top;
       if (y < -M || y > V + M) { prevIn = false; continue; }
       const dx = p.x - mouse.x, dy = y - mouse.y, d = Math.hypot(dx, dy);
-      if (d < 170) { const f = (1 - d / 170) ** 2 * p.k; p.ox += mouse.vx * f * .5; p.oy += mouse.vy * f * .5; }
+      if (d < 170) { const f = (1 - d / 170) ** 2 * p.k; p.ox += mouse.vx * f * .22; p.oy += mouse.vy * f * .22; }
       p.ox *= .93; p.oy *= .93;
       const a = P(Math.max(0, i - 1)), b = P(Math.min(pts.length - 1, i + 1)), c = P(i);
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l;
@@ -118,7 +118,7 @@ window.Scarf = (() => {
   addEventListener('pointermove', e => { mouse.vx = Math.max(-26, Math.min(26, e.movementX || 0)); mouse.vy = Math.max(-26, Math.min(26, e.movementY || 0)); mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   function frame(now) {
     const v = Math.abs(scrollY - lastY); lastY = scrollY;
-    breeze += (Math.min(1.6, v / 34) - breeze) * .06;
+    breeze += (Math.min(.7, v / 90) - breeze) * .025;
     draw(now); mouse.vx *= .8; mouse.vy *= .8;
     requestAnimationFrame(frame);
   }
