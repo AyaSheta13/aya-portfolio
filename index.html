@@ -44,38 +44,35 @@
         <div class="intro">
       <h2>WorkSim</h2>
       <p class="lead">A virtual office where new developers live through their first job before they get it.</p>
-      <i class="a d" style="left:7%;top:44%" data-w="1.15"></i><i class="a d" style="left:24%;top:76%"></i><i class="a d" style="left:97%;top:104%"></i><i class="a m" style="left:60%;top:14%" data-w="1" data-k="0.4"></i><i class="a m" style="left:-2%;top:48%" data-w="0.9" data-k="0.25"></i><i class="a m" style="left:30%;top:88%" data-w="0.9" data-k="0.4"></i><i class="a m" style="left:104%;top:108%" data-w="0.9" data-k="0.3"></i>
+      <i class="a d" style="left:3%;top:44%" data-w="1.15"></i><i class="a d" style="left:14%;top:84%"></i><i class="a d" style="left:97%;top:100%"></i><i class="a m" style="left:60%;top:14%" data-w="1" data-k="0.4"></i><i class="a m" style="left:-2%;top:48%" data-w="0.9" data-k="0.25"></i><i class="a m" style="left:30%;top:88%" data-w="0.9" data-k="0.4"></i><i class="a m" style="left:104%;top:108%" data-w="0.9" data-k="0.3"></i>
     </div>
-    <div class="walk" id="walk">
-      <div class="stage">
-        <div class="film" id="film">
-          <img src="assets/worksim-landing.webp" width="1000" height="625" alt="A street outside the office. The page says: You can code. Now come to work.">
-          <img src="assets/worksim-characters.webp" width="1000" height="625" alt="Choosing a pixel character">
-          <img src="assets/worksim-office.webp" width="1400" height="875" alt="The pixel-art office, with a trainee at reception">
-          <img src="assets/worksim-board.webp" width="1400" height="875" alt="The Sprint board">
-          <img src="assets/worksim-review.webp" width="1000" height="625" alt="A senior's notes on a pull request">
-          <img src="assets/worksim-game.webp" width="1000" height="625" alt="A small robot game inside the office">
-        </div>
-        <ol id="steps">
-          <li><b>Walk in</b><span>The landing page starts out on the street and takes you inside.</span></li>
-          <li><b>Settle in</b><span>Pick a character, a pet and a desk.</span></li>
-          <li><b>Find your team</b><span>Walk up to people to talk to them.</span></li>
-          <li><b>Take a ticket</b><span>The Sprint board always says whose turn it is.</span></li>
-          <li><b>Get reviewed</b><span>A senior reads your pull request and sends notes.</span></li>
-          <li><b>Take a break</b><span>There are small games for when you need air.</span></li>
-        </ol>
+    <div class="tour" id="tour">
+      <div class="film" id="film" tabindex="0" role="group" aria-label="Six screens from WorkSim. Swipe, or use the buttons below.">
+        <figure><img src="assets/worksim-landing.webp" width="1000" height="625" alt="A street outside the office. The page says: You can code. Now come to work."></figure>
+        <figure><img src="assets/worksim-characters.webp" width="1000" height="625" alt="Choosing a pixel character"></figure>
+        <figure><img src="assets/worksim-office.webp" width="1400" height="875" alt="The pixel-art office, with a trainee at reception"></figure>
+        <figure><img src="assets/worksim-board.webp" width="1400" height="875" alt="The Sprint board"></figure>
+        <figure><img src="assets/worksim-review.webp" width="1000" height="625" alt="A senior's notes on a pull request"></figure>
+        <figure><img src="assets/worksim-game.webp" width="1000" height="625" alt="A small robot game inside the office"></figure>
       </div>
+      <p class="told" id="told" aria-live="polite"><b>Walk in</b><span>The landing page starts out on the street and takes you inside.</span></p>
+      <div class="steps" id="steps">
+        <button aria-pressed="true" data-t="The landing page starts out on the street and takes you inside.">Walk in</button>
+        <button aria-pressed="false" data-t="Pick a character, a pet and a desk.">Settle in</button>
+        <button aria-pressed="false" data-t="Walk up to people to talk to them.">Find your team</button>
+        <button aria-pressed="false" data-t="The Sprint board always says whose turn it is.">Take a ticket</button>
+        <button aria-pressed="false" data-t="A senior reads your pull request and sends notes.">Get reviewed</button>
+        <button aria-pressed="false" data-t="There are small games for when you need air.">Take a break</button>
+      </div>
+      <i class="a d" style="left:-12%;top:70%"></i><i class="a m" style="left:107%;top:40%" data-w="0.85" data-k="0.2"></i>
     </div>
-    <i class="a d" style="left:3%;top:32%"></i><i class="a m" style="left:105%;top:30%" data-w="0.85" data-k="0.2"></i>
-    <i class="a d" style="left:99%;top:52%"></i><i class="a m" style="left:105%;top:55%" data-w="0.85" data-k="0.2"></i>
-    <i class="a d" style="left:2%;top:72%"></i><i class="a m" style="left:105%;top:80%" data-w="0.85" data-k="0.2"></i>
     <div class="notes">
       <p>A team of trainees takes real tickets, opens pull requests and ships together. The prototype runs a full Sprint, from planning to a signed certificate. The AI roles are simulated for now, and real accounts come next.</p>
       <p><b>My part in the team:</b> I designed the experience and built much of the website itself. It is our graduation project, made with Figma, JavaScript and ASP.NET Core.</p>
       <!-- PLACE KEPT FOR THE WORKSIM MOBILE APP: add its text, screenshots and link here when it is ready. -->
       <a class="btn" href="https://www.figma.com/design/Ka3mbeVLt5CbE2Rtcu6Y3K/WorkSim?node-id=694-52307">See the design in Figma</a>
     </div>
-    <i class="a d" style="left:90%;top:93%"></i><i class="a m" style="left:105%;top:96%" data-w="0.85" data-k="0.2"></i>
+    <i class="a d" style="left:-14%;top:calc(100% - 22vh)" data-k=".5"></i><i class="a d" style="left:45%;top:calc(100% - 9vh)" data-k=".4"></i><i class="a m" style="left:105%;top:96%" data-w="0.85" data-k="0.2"></i>
   </section>
 
   <section id="android" class="pulse" data-sky="#f4c9a6,#f1a583">
@@ -104,9 +101,9 @@
     <i class="a d" style="left:48%;top:95%" data-w=".9" data-k=".5"></i><i class="a m" style="left:50%;top:97%" data-w="0.85" data-k="0.3"></i>
     <canvas id="kernels" aria-hidden="true"></canvas>
     <div class="fan" id="fan">
-      <img src="assets/popcorn-trailers.webp" width="440" height="978" alt="A movie page with a trailer button" loading="lazy">
-      <img src="assets/popcorn-favorites.webp" width="440" height="978" alt="A grid of favorite movies" loading="lazy">
-      <img src="assets/popcorn-discover.webp" width="440" height="978" alt="Popular and top rated movies" loading="lazy">
+      <img src="assets/popcorn-menu.webp" width="440" height="978" alt="The menu: home, theme, language and help" loading="lazy">
+      <img src="assets/popcorn-light.webp" width="440" height="978" alt="The profile page in the light theme" loading="lazy">
+      <img src="assets/popcorn-hello.webp" width="440" height="978" alt="The start page with a neon popcorn bucket" loading="lazy">
     </div>
     <div class="say">
       <h2>Popcorn Time</h2>
@@ -120,7 +117,7 @@
   </section>
 
   <section id="learning" class="learning" data-sky="#7d4c6d,#d99a9b">
-    <i class="a" style="left:104%;top:40%" data-w=".9" data-k=".3"></i>
+    <i class="a m" style="left:112%;top:3%" data-w=".9" data-k=".2"></i><i class="a" style="left:104%;top:40%" data-w=".9" data-k=".3"></i>
     <div class="intro">
       <h2>Practice yarn</h2>
       <p class="lead">Small Android apps I wrote while I was learning Kotlin and Compose. Tap a phone to walk through its real screens.</p>
@@ -153,7 +150,7 @@
   </section>
 
   <section id="design" class="design" data-sky="#e3a3a0,#f0cdb9">
-    <i class="a" style="left:104%;top:3%"></i><i class="a" style="left:105%;top:44%" data-k=".4"></i>
+    <i class="a" style="left:104%;top:3%"></i>
     <div class="intro">
       <h2>Through my glasses</h2>
       <p class="lead">Every screen starts as lines. Move the glasses over them to see the finished design.</p>
@@ -163,10 +160,10 @@
       <div class="wall real" id="real"><img src="assets/worksim-landing.webp" width="1000" height="625" alt="WorkSim landing page" data-n="WorkSim, the landing page" class="wide" draggable="false"><img src="assets/pulse-home.webp" width="440" height="978" alt="PULSE home screen" data-n="PULSE, the home screen" draggable="false"><img src="assets/baytna-light.webp" width="318" height="709" alt="Baytna home screen" data-n="Baytna, the house" draggable="false"><img src="assets/pulse-workout.webp" width="440" height="978" alt="PULSE workout details" data-n="PULSE, the workout plan" draggable="false"></div>
       <svg id="specs" viewBox="0 0 400 130" aria-hidden="true"><defs><linearGradient id="tint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1420" stop-opacity=".34"/><stop offset=".7" stop-color="#7a2438" stop-opacity=".08"/><stop offset="1" stop-color="#7a2438" stop-opacity="0"/></linearGradient></defs><g fill="url(#tint)" stroke="#17141a" stroke-width="9" stroke-linejoin="round"><path d="M22 14H172Q184 14 183 28L174 96Q171 116 150 116H54Q32 116 28 96L12 28Q10 14 22 14Z"/><path d="M228 14H378Q390 14 388 28L372 96Q368 116 346 116H250Q229 116 226 96L217 28Q216 14 228 14Z"/></g><path d="M178 32Q200 18 222 32" fill="none" stroke="#17141a" stroke-width="10"/><path d="M36 28L62 28M242 28L268 28" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></svg>
     </div>
-    <p class="seen"><b id="seen">WorkSim, the landing page</b> <button class="btn ghost" id="off" aria-pressed="false">Show it all</button></p>
+    <p class="seen"><i class="a" style="left:114%;top:calc(100% + 5vh)" data-k=".3"></i><b id="seen">WorkSim, the landing page</b> <button class="btn" id="off" aria-pressed="false">Show it all</button></p>
 
     <article class="baytna" id="baytna">
-      <i class="a d" style="left:-14%;top:20vh"></i><i class="a d" style="left:-13%;top:78%"></i><i class="a d" style="left:45%;top:94%"></i><i class="a m" style="left:109%;top:25%" data-w="0.85" data-k="0.2"></i><i class="a m" style="left:109%;top:91%" data-w="0.85" data-k="0.2"></i><i class="a m" style="left:50%;top:98%" data-w="0.85" data-k="0.3"></i>
+      <i class="a d" style="left:-14%;top:20vh"></i><i class="a d" style="left:-13%;top:78%"></i><i class="a d" style="left:45%;top:calc(100% - 9vh)" data-k=".5"></i><i class="a m" style="left:109%;top:25%" data-w="0.85" data-k="0.2"></i><i class="a m" style="left:109%;top:91%" data-w="0.85" data-k="0.2"></i><i class="a m" style="left:50%;top:98%" data-w="0.85" data-k="0.3"></i>
       <div class="say">
         <h2>Baytna <span lang="ar">بيتنا</span></h2>
         <p class="lead">A family budget you can see from the street.</p>
@@ -227,7 +224,7 @@
 
   <section id="about" class="about" data-sky="#d9b7b4,#f3e6dc">
     <canvas id="paint" aria-hidden="true"></canvas>
-    <i class="a" style="left:-12%;top:22%"></i><i class="a" style="left:-11%;top:74%"></i><i class="a" style="left:36%;top:92%"></i>
+    <i class="a" style="left:-17%;top:9%"></i><i class="a" style="left:-17%;top:70%"></i><i class="a" style="left:40%;top:calc(100% - 14vh)" data-k=".4"></i>
     <div class="words">
       <h2>I start with a drawing and end with something you can touch.</h2>
       <p class="lead">I'm Aya Hany Sheta, from Egypt. I have been building for more than three years, and I study at Misr Higher Institute for Commerce &amp; Computers, class of 2027. Away from the screen I paint and keep a journal, and I love supporting other women in tech. <span class="hint">This page is wet paper: move over it to paint.</span></p>
@@ -239,14 +236,14 @@
       <a class="btn" href="Aya-Sheta-CV.pdf" download>Download my CV</a>
       <button class="btn ghost" id="wash">Wash the paper</button>
     </div>
-    <i class="a" style="left:92%;top:95%"></i>
+    <i class="a" style="left:96%;top:calc(100% - 6vh)"></i>
   </section>
 </main>
 
 <footer id="contact" class="contact" data-sky="#aebccb,#d9dadb">
-  <i class="a d" style="left:86%;top:24%"></i><i class="a m" style="left:104%;top:22%" data-w="0.9" data-k="0.3"></i>
-  <i class="a d" style="left:80%;top:52%" data-k="1.1"></i><i class="a m" style="left:101%;top:55%" data-w="0.9" data-k="0.4"></i>
-  <i class="a d" style="left:87%;top:80%" data-k="1.4"></i><i class="a m" style="left:88%;top:93%" data-w="0.9" data-k="0.8"></i>
+  <i class="a d" style="left:96%;top:24%"></i><i class="a m" style="left:104%;top:22%" data-w="0.9" data-k="0.3"></i>
+  <i class="a d" style="left:95%;top:52%" data-k=".8"></i><i class="a m" style="left:109%;top:55%" data-w="0.9" data-k="0.4"></i>
+  <i class="a d" style="left:87%;top:80%" data-k="1.4"></i><i class="a m" style="left:108%;top:97%" data-w="0.9" data-k="0.3"></i>
   <form id="letter">
     <h2>Dear Aya,</h2>
     <p class="fill">my name is <input name="name" aria-label="Your name" placeholder="your name" autocomplete="name" required maxlength="80"> and I would like to talk about <select name="topic" aria-label="Topic"><option>an Android app</option><option>a UI/UX design</option><option>a game</option><option>a job</option><option>nothing, just hello</option></select>.</p>

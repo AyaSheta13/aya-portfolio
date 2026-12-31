@@ -32,14 +32,18 @@
     h.style.opacity = 0; once(h, () => { h.style.opacity = 1; blow(h); Scarf.gust(.5); }, '-12%');
   }
 
-  /* ---------- WorkSim: scrolling is walking ---------- */
-  const walk = $('#walk'), film = $$('#film img'), steps = $$('#steps li');
-  function stroll() {
-    const r = walk.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight)) * (film.length - 1);
-    if (r.bottom < -50 || r.top > innerHeight + 50) return;
-    film.forEach((im, i) => { const k = clamp((p - i + 1 - .3) / .5); im.style.clipPath = i ? `inset(0 0 0 ${(1 - k) * 100}%)` : 'none'; im.style.transform = `scale(${1.12 - .1 * clamp(p - i + 1, 0, 1.2)}) translateX(${i ? (1 - k) * 6 : 0}%)`; });
-    const on = Math.round(p); steps.forEach((s, i) => { s.classList.toggle('on', i === on); s.classList.toggle('past', i < on); });
-  }
+  /* ---------- WorkSim: swipe or tap through the day ---------- */
+  const film = $('#film'), frames = $$('figure', film), stops = $$('#steps button'); let day = -1;
+  const show = i => {
+    if (i === day) return; day = i; const s = stops[i];
+    frames.forEach((f, j) => f.classList.toggle('on', i === j)); stops.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    $('#told b').textContent = s.textContent; $('#told span').textContent = s.dataset.t;
+  };
+  const goTo = i => { const f = frames[clamp(i, 0, frames.length - 1)]; film.scrollTo({ left: f.offsetLeft - (film.clientWidth - f.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
+  film.addEventListener('scroll', () => { const c = film.scrollLeft + film.clientWidth / 2; show(frames.map((f, i) => [Math.abs(f.offsetLeft + f.offsetWidth / 2 - c), i]).sort((a, b) => a[0] - b[0])[0][1]); }, { passive: true });
+  film.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); goTo(day + d); } });
+  stops.forEach((b, i) => b.addEventListener('click', () => goTo(i))); frames.forEach((f, i) => f.addEventListener('click', () => goTo(i)));
+  show(0);
 
   /* ---------- PULSE: the visitor is the sensor ---------- */
   const rep = $('#rep'), wave = $('#wave'), repText = $('#reptext'), trail = [];
@@ -151,7 +155,7 @@
   $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(MAIL); b.textContent = 'Copied'; } catch { b.textContent = 'Select it and copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 2500); });
 
   /* ---------- Start ---------- */
-  const scroll = () => { sky(); stroll(); spread(); };
+  const scroll = () => { sky(); spread(); };
   let w = 0;
   function layout() {
     measure(); Scarf.layout();

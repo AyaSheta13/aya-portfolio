@@ -124,5 +124,5 @@ window.Scarf = (() => {
   }
   if (calm.matches) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
   else requestAnimationFrame(frame);
-  return { layout, gust(n) { breeze = Math.min(2, breeze + n); }, get breeze() { return breeze; }, set night(n) { night = n; } };
+  return { layout, gust(n) { breeze = Math.min(2, breeze + n); }, get breeze() { return breeze; }, get path() { return pts; }, set night(n) { night = n; } };
 })();

@@ -44,17 +44,16 @@ nav a:hover { text-decoration: underline; text-decoration-color: var(--red); tex
 .hello p { font-size: clamp(18px, 1.5vw, 22px); font-weight: 400; line-height: 1.45; margin: 12px 0 0; }
 .hello .go { margin-top: 18px; } .go a { font-weight: 600; text-decoration: underline 3px var(--red); }
 
-/* WorkSim: one long walk */
+/* WorkSim: a day, one screen at a time */
 .intro { position: relative; z-index: 3; padding: 26vh var(--pad) 8vh; } .worksim .intro { padding: 40vh var(--pad) 30vh 27vw; }
-.walk { height: 560vh; }
-.stage { position: sticky; top: 0; z-index: 3; height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); align-items: center; gap: 4vw; padding: 0 0 0 var(--pad); }
-.film { order: 2; position: relative; height: min(80vh, 41vw); overflow: hidden; background: #232a3c; }
-.film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; will-change: transform, clip-path; }
-#steps { list-style: none; margin: 0; padding: 0; position: relative; height: 240px; }
-#steps li { position: absolute; inset: 0; opacity: 0; transform: translateY(60px); transition: .5s; visibility: hidden; }
-#steps li.past { transform: translateY(-60px); } #steps li.on { opacity: 1; transform: none; visibility: visible; }
-#steps b { display: block; font: 400 clamp(44px, 5.2vw, 84px)/.95 var(--show); margin-bottom: 14px; } #steps span { font-size: 20px; line-height: 1.4; font-weight: 400; display: block; max-width: 22ch; }
-.notes { position: relative; z-index: 3; padding: 16vh var(--pad) 14vh; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 6vw; max-width: 1200px; }
+.tour { position: relative; padding: 2vh 0 0; --fw: min(76vw, 1180px, calc((100vh - 250px) * 1.6)); }
+.film { position: relative; z-index: 3; display: flex; gap: 3vw; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px calc((100% - var(--fw)) / 2) 34px; scrollbar-width: none; } .film::-webkit-scrollbar { display: none; }
+.film figure { flex: none; width: var(--fw); margin: 0; scroll-snap-align: center; transform: scale(.92); transition: transform .5s; cursor: pointer; } .film figure.on { transform: none; cursor: default; }
+.film img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #232a3c; box-shadow: 0 22px 30px -14px rgb(30 35 50 / .45); filter: brightness(.6); transition: filter .5s; } .film .on img { filter: none; }
+.told { position: relative; z-index: 3; display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 22px; max-width: none; margin: 0 var(--pad) 16px; text-align: center; font-size: 20px; font-weight: 400; } .told b { font: 400 clamp(32px, 3.4vw, 50px)/1 var(--show); }
+.steps { position: relative; z-index: 3; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 0 var(--pad); }
+.steps button { min-height: 44px; padding: 0 16px; border: 0; border-bottom: 3px solid rgb(23 20 26 / .22); background: none; color: inherit; font: 400 15px var(--text); cursor: pointer; } .steps [aria-pressed=true] { font-weight: 600; border-color: var(--red); }
+.notes { position: relative; z-index: 3; padding: 13vh var(--pad) 36vh; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 6vw; max-width: 1200px; }
 .notes .btn { justify-self: start; }
 
 /* PULSE */
@@ -91,7 +90,7 @@ nav a:hover { text-decoration: underline; text-decoration-color: var(--red); tex
 .real { position: absolute; inset: 0; } .look.all .real { clip-path: none !important; } .look.all #specs { opacity: 0; } .look.all { cursor: default; }
 #specs { position: absolute; left: 0; top: 0; width: var(--gw); overflow: visible; pointer-events: none; filter: drop-shadow(0 16px 12px rgb(60 15 30 / .35)); transition: opacity .3s; }
 .seen { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 30px; max-width: none; margin: 26px var(--pad) 0; font-size: 20px; }
-.baytna { position: relative; padding: 38vh var(--pad) 18vh; display: grid; grid-template-columns: 1fr 1.15fr auto; gap: 4vw; align-items: center; color: #1b2352; }
+.baytna { position: relative; padding: 38vh var(--pad) 27vh; display: grid; grid-template-columns: 1fr 1.15fr auto; gap: 4vw; align-items: center; color: #1b2352; }
 .baytna h2 { font-size: clamp(50px, 6.6vw, 104px); }
 .spend { display: block; font-weight: 600; margin-top: 24px; } .spend input { display: block; width: 100%; height: 44px; accent-color: var(--red); cursor: ew-resize; }
 #left { font-weight: 400; min-height: 3.3em; }
@@ -119,7 +118,7 @@ nav a:hover { text-decoration: underline; text-decoration-color: var(--red); tex
 #big { width: min(94vw, 1100px); max-width: none; padding: 14px; border: 0; border-radius: 18px; background: #1f2b40; } #big::backdrop { background: rgb(4 8 15 / .88); } #big video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; margin-bottom: 8px; }
 
 /* Wet paper */
-.about { padding: 24vh var(--pad) 20vh; }
+.about { padding: 24vh var(--pad) 36vh; }
 #paint { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; mix-blend-mode: multiply; -webkit-mask: linear-gradient(#0000, #000 16%, #000 86%, #0000); mask: linear-gradient(#0000, #000 16%, #000 86%, #0000); }
 .words { position: relative; z-index: 3; max-width: 1080px; margin: 0 auto; }
 .words h2 { font-size: clamp(44px, 6.6vw, 104px); } .words .lead { max-width: 52ch; margin-top: 30px; }
@@ -150,8 +149,7 @@ dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; margin: 54p
   .portrait { --up: max(23svh, 212px); width: min(94vw, calc((100svh - var(--up) - 196px) / 1.236)); right: 0; bottom: var(--up); }
   .shore { background: linear-gradient(#0000 0 34%, #8b9cae 34.2%, #a3b0bd 39%, #c3c6c9 42%, #c0bbb7 78%, #0000); }
   .hello { width: auto; right: var(--pad); bottom: 2svh; } .hello p { font-size: 17px; margin-top: 6px; } .hello .go { margin-top: 8px; }
-  .stage { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 0; gap: 34px; } .film { order: 0; height: 62vw; } #steps { margin: 0 var(--pad); height: 170px; }
-  .walk { height: 420vh; }
+  .tour { --fw: 84vw; } .notes { padding-bottom: 14vh; } .told { flex-direction: column; align-items: center; min-height: 100px; } .steps { display: grid; grid-template-columns: repeat(3, 1fr); } .steps button { padding: 0 4px; }
   .rep { margin: 0; } .worksim .intro { padding-left: 20vw; } .notes, .pulse, .popcorn, .baytna, dl { grid-template-columns: minmax(0, 1fr); }
   .pulse, .popcorn { padding-block: 14vh; } .handset { max-width: 250px; margin-block: 30px; }
   .fan { height: 480px; order: 2; } .fan img { border-radius: 20px; }

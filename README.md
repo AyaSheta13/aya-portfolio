@@ -7,7 +7,7 @@ In my photo I am wearing a red scarf by the sea. On this site the scarf leaves t
 | Section | The idea |
 | --- | --- |
 | Hero | The scarf flows out of my photo |
-| WorkSim | A walk through a day at a virtual office, moved by your scroll |
+| WorkSim | A day at a virtual office, one screen at a time |
 | PULSE | Be the sensor: move up and down and it counts your reps |
 | Popcorn Time | Pop some corn |
 | Practice yarn | Three small apps from when I was learning, with their real screens |
