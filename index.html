@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aya Sheta</title>
+<meta name="description" content="Aya Sheta designs app interfaces, builds them for Android, and makes games in Unity.">
+<meta property="og:title" content="Aya Sheta">
+<meta property="og:description" content="Android apps, UI/UX design and games, knitted together.">
+<meta name="theme-color" content="#a5122a">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Readex+Pro:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<canvas id="scarf" aria-hidden="true"></canvas>
+
+<header class="hero" id="top">
+  <img id="photo" src="assets/aya.webp" width="1104" height="1104" alt="Aya at the sea, in a black hijab and a red knitted scarf">
+  <canvas id="knit" aria-hidden="true"></canvas>
+  <span id="needle" aria-hidden="true" hidden></span>
+  <nav aria-label="Main">
+    <a href="#work">WorkSim</a>
+    <a href="#android">Android</a>
+    <a href="#design">Design</a>
+    <a href="#games">Games</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="tag">
+    <h1>Aya Sheta</h1>
+    <p>I design app interfaces, build them for Android, and make games in Unity.</p>
+    <p class="made"><span class="hint">Move over my photo to knit it.</span></p>
+    <a class="btn" href="#work">See the work</a>
+  </div>
+</header>
+
+<main>
+  <section class="patch worksim" id="work" data-motif="office">
+    <div class="head">
+      <canvas class="swatch" data-motif="office" aria-hidden="true"></canvas>
+      <div>
+        <h2>WorkSim</h2>
+        <p class="lead">A virtual office where new developers live through their first job before they get it.</p>
+      </div>
+    </div>
+    <div class="day">
+      <div class="walk">
+      <canvas id="walker" aria-hidden="true"></canvas>
+      <ol class="stops" aria-label="A day at WorkSim">
+        <li><button aria-pressed="true" data-shot="worksim-landing" data-alt="The landing page: You can code. Now come to work."><b>Walk in</b><span>The landing page starts out on the street and takes you inside.</span></button></li>
+        <li><button aria-pressed="false" data-shot="worksim-characters" data-alt="Character picker with many pixel people"><b>Settle in</b><span>Pick a character, a pet and a desk.</span></button></li>
+        <li><button aria-pressed="false" data-shot="worksim-office" data-alt="The pixel-art office, with a trainee at reception"><b>Find your team</b><span>Walk up to people to talk to them.</span></button></li>
+        <li><button aria-pressed="false" data-shot="worksim-board" data-alt="The Sprint board with tasks in progress and in review"><b>Take a ticket</b><span>The Sprint board always says whose turn it is.</span></button></li>
+        <li><button aria-pressed="false" data-shot="worksim-review" data-alt="A senior's notes on a pull request"><b>Get reviewed</b><span>A senior reads your pull request and sends notes.</span></button></li>
+        <li><button aria-pressed="false" data-shot="worksim-game" data-alt="A small robot game inside the office"><b>Take a break</b><span>There are small games for when you need air.</span></button></li>
+      </ol>
+      </div>
+      <a class="shot window" id="dayshot" href="assets/worksim-landing.webp"><img src="assets/worksim-landing.webp" width="1000" height="625" alt="The landing page: You can code. Now come to work."></a>
+    </div>
+    <div class="cols">
+      <div>
+        <p>A small team of trainees takes real tickets, opens pull requests, gets notes from a senior and ships together, all inside a pixel-art office.</p>
+        <p>It is a team graduation project. The prototype runs a full Sprint, from planning to a signed certificate. The AI roles are simulated for now, and real accounts come in the next phase.</p>
+      </div>
+      <dl>
+        <dt>My part</dt><dd>UI/UX design, the landing page, and a large share of the prototype</dd>
+        <dt>Made with</dt><dd>Figma, JavaScript, ASP.NET Core</dd>
+      </dl>
+    </div>
+    <p class="links"><a class="btn" href="https://www.figma.com/design/Ka3mbeVLt5CbE2Rtcu6Y3K/WorkSim?node-id=694-52307">Open the Figma design</a><a class="btn line" href="https://github.com/NourEldeenMahmoud/WorkSim">See the code</a></p>
+  </section>
+
+  <section class="patch android" id="android" data-motif="bolt">
+    <div class="center">
+      <h2>Android, in your hand</h2>
+      <p class="lead">This phone works. Tap an app to open it, then tap the screen to move through it.</p>
+    </div>
+    <div class="bench">
+      <article class="app pulse">
+        <h3>PULSE</h3>
+        <p class="lead">A gym app that counts your reps from a sensor on your arm.</p>
+        <p>Plan a workout, follow animated exercises and log every set. The PULSE sensor connects over Bluetooth to count reps and measure how you move. Without it, everything still works offline.</p>
+        <ul class="facts"><li><b>18</b> animated exercises</li><li><b>304</b> automated tests</li></ul>
+        <p class="small">Kotlin, Jetpack Compose, Room, Bluetooth Low Energy. Tested with a simulated sensor; trials with the physical one are still to come.</p>
+        <p class="links"><button class="btn" data-open="pulse">Open on the phone</button><a class="btn line" href="https://github.com/AyaSheta13/PULSE-SmartGym">See the code</a></p>
+      </article>
+
+      <div class="device" id="device">
+        <div class="screen">
+          <div class="homescreen" id="homescreen">
+            <p class="clock" id="clock" aria-hidden="true">9:41</p>
+            <div class="icons">
+              <button data-open="pulse"><canvas class="swatch" data-motif="bolt" aria-hidden="true"></canvas>PULSE</button>
+              <button data-open="popcorn"><canvas class="swatch" data-motif="popcorn" aria-hidden="true"></canvas>Popcorn Time</button>
+              <a href="#baytna"><canvas class="swatch half" data-motif="house" aria-hidden="true"></canvas>Baytna, soon</a>
+            </div>
+          </div>
+          <button id="appscreen" hidden><img width="440" height="978" alt=""></button>
+        </div>
+        <div class="keys"><button id="back" aria-label="Previous screen">Back</button><span id="count" role="status">Home</span><button id="home">Home</button></div>
+      </div>
+
+      <article class="app popcorn">
+        <h3>Popcorn Time</h3>
+        <p class="lead">For the half hour you spend choosing a movie.</p>
+        <p>Browse what is popular, filter by genre, year and rating, watch the trailer, and save it to a list you named yourself. It comes in dark and light, with movie data in English or Arabic.</p>
+        <p class="small">Kotlin, Jetpack Compose, Retrofit, Room, Firebase Authentication. Movie data from TMDB.</p>
+        <p class="links"><button class="btn" data-open="popcorn">Open on the phone</button><a class="btn line" href="https://github.com/AyaSheta13/PopcornTime">See the code</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="patch design" id="design" data-motif="house">
+    <div class="head">
+      <div><h2>My design table</h2><p class="lead">Every app here started as a frame. <span class="hint">Drag them around.</span></p></div>
+    </div>
+    <div class="table" tabindex="0" role="region" aria-label="Design canvas with screens from Baytna, PULSE and WorkSim">
+      <div class="board" id="board">
+        <figure class="frame" style="left:3%;top:9%;width:31%"><figcaption>WorkSim / Landing</figcaption><img draggable="false" loading="lazy" src="assets/worksim-landing.webp" width="1000" height="625" alt="WorkSim landing page"></figure>
+        <figure class="frame" style="left:7%;top:53%;width:27%"><figcaption>WorkSim / Characters</figcaption><img draggable="false" loading="lazy" src="assets/worksim-characters.webp" width="1000" height="625" alt="WorkSim character picker"></figure>
+        <figure class="frame" style="left:38%;top:14%;width:14%"><figcaption>PULSE / Home</figcaption><img draggable="false" loading="lazy" src="assets/pulse-home.webp" width="440" height="978" alt="PULSE home screen"></figure>
+        <figure class="frame" style="left:54%;top:30%;width:14%"><figcaption>PULSE / Sensor</figcaption><img draggable="false" loading="lazy" src="assets/pulse-sensor.webp" width="440" height="978" alt="PULSE sensor guide"></figure>
+        <figure class="frame" style="left:71%;top:8%;width:13%"><figcaption>Baytna / Kitchen</figcaption><img draggable="false" loading="lazy" src="assets/baytna-kitchen.webp" width="318" height="709" alt="Baytna kitchen, running low"></figure>
+        <figure class="frame" style="left:85.5%;top:28%;width:13%"><figcaption>Baytna / Goals</figcaption><img draggable="false" loading="lazy" src="assets/baytna-goals.webp" width="318" height="709" alt="Baytna savings goals"></figure>
+        <p class="note" style="left:53.5%;top:7%">No sensor? Everything still works.</p>
+        <p class="note pink" style="left:70%;top:77%">Money running low? Dim the light.</p>
+        <span class="cursor" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l17 8-8 3-3 8z" fill="#a5122a" stroke="#fff" stroke-width="1.5"/></svg><b>Aya</b></span>
+      </div>
+    </div>
+    <p class="links"><a class="btn" href="https://www.figma.com/design/6T1IcnJ12sZxu0OiJmhiB1/Baytna?node-id=4-935">Baytna in Figma</a><a class="btn line" href="https://www.figma.com/design/UvskyKTyxlIOd68wQkp5cQ/PULSE---Smart-Gym?node-id=0-1">PULSE in Figma</a><a class="btn line" href="https://www.figma.com/design/Ka3mbeVLt5CbE2Rtcu6Y3K/WorkSim?node-id=694-52307">WorkSim in Figma</a></p>
+
+    <article class="baytna" id="baytna">
+      <a class="phone" id="house" href="assets/baytna-light.webp"><img src="assets/baytna-light.webp" width="318" height="709" alt="Baytna home screen, light theme"></a>
+      <div>
+        <canvas class="swatch half" data-motif="house" aria-hidden="true"></canvas>
+        <h3>Baytna <span lang="ar">بيتنا</span></h3>
+        <p class="lead">Still on the needles: designed, and being built next.</p>
+        <p>A shared budget for couples and families, drawn as a home. Every room is a part of the month's money. When a room runs low its light dims, and when the money is gone the room goes dark.</p>
+        <p>The design covers 151 screens and states, in light, dark and Arabic.</p>
+        <div class="seg" role="group" aria-label="Show the home screen in">
+          <button aria-pressed="true" data-src="light" data-alt="Baytna home screen, light theme">Light</button>
+          <button aria-pressed="false" data-src="dark" data-alt="Baytna home screen, dark theme">Dark</button>
+          <button aria-pressed="false" data-src="arabic" data-alt="Baytna home screen in Arabic">Arabic</button>
+        </div>
+        <p class="small">Planned with Kotlin, Jetpack Compose and Firebase. <a href="https://github.com/AyaSheta13/baytna">Follow the build</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="patch games" id="games" data-motif="robot">
+    <div class="center">
+      <h2>The games corner</h2>
+      <p class="lead">Pick a cartridge. The knitted one is playable right here.</p>
+    </div>
+    <div class="console">
+      <div class="tv">
+        <img id="tvimg" src="assets/train-robot.webp" width="1200" height="675" alt="How To Train Your AI, in play">
+        <canvas id="game" tabindex="0" role="img" aria-label="Knitted rocket game. Hold Space to rise." hidden></canvas>
+      </div>
+      <div class="pad">
+        <div class="pics"><button id="prev" aria-label="Previous picture">&#9664;</button><button id="next" aria-label="Next picture">&#9654;</button></div>
+        <div class="readout" role="status"><p id="tvtext">You lose your job to AI, then inherit a clumsy robot to train.</p><a class="more" id="tvlink" href="https://github.com/AyaSheta13/HowToTrainYourAI-Game">See the project</a>
+          <p class="score" id="scores" hidden>Score <b id="score">0</b> Best <b id="best">0</b></p></div>
+        <button class="big" id="play" hidden>Play</button>
+      </div>
+    </div>
+    <div class="carts" role="group" aria-label="Cartridges">
+      <button class="cart" style="--c:#fff4ee" aria-pressed="true" data-shots="train-robot,train-drift,train-route,train-lab" data-link="https://github.com/AyaSheta13/HowToTrainYourAI-Game" data-text="You lose your job to AI, then inherit a clumsy robot to train."><canvas class="swatch" data-motif="robot" aria-hidden="true"></canvas>How To Train Your AI</button>
+      <button class="cart" style="--c:#8fd0ff" aria-pressed="false" data-shots="galaxy-strike-3,galaxy-strike-1,galaxy-strike-2" data-link="https://github.com/AyaSheta13/galaxy-strike" data-text="A rail shooter with enemy waves and radio chatter, directed on a timeline."><canvas class="swatch" data-motif="ship" aria-hidden="true"></canvas>Galaxy Strike</button>
+      <button class="cart" style="--c:#ffc93c" aria-pressed="false" data-shots="royal-run-1,royal-run-2" data-link="https://github.com/AyaSheta13/royal-run" data-text="A king, a road that builds itself, and a clock. Apples make him faster."><canvas class="swatch" data-motif="crown" aria-hidden="true"></canvas>Royal Run</button>
+      <button class="cart" style="--c:#ff8a5f" aria-pressed="false" data-shots="rocket-boost-1,rocket-boost-2" data-link="https://github.com/AyaSheta13/rocket-boost" data-text="Three levels of thrust against gravity. Touch nothing but the landing pad."><canvas class="swatch" data-motif="rocket" aria-hidden="true"></canvas>Rocket Boost</button>
+      <button class="cart" id="knitcart" style="--c:#f2a3b0" aria-pressed="false" data-text="Hold Space, or press on the screen, to rise. Let go to fall. Slip through the gaps."><canvas class="swatch" data-motif="heart" aria-hidden="true"></canvas>Knit Rocket, play it</button>
+    </div>
+
+    <article class="quest">
+      <div>
+        <h3>How To Train Your AI</h3>
+        <p>Your grandfather leaves you an old house with a robot inside. It drifts, it wastes energy, it bumps into things, and you are the only one who can teach it. How well you train it changes how it behaves later in the story.</p>
+        <p><b>My part, in a team:</b> game UI, dialogue screens, the house environment and the third mini-game. Made with Unity 6, URP and Cinemachine.</p>
+      </div>
+      <ol class="levels">
+        <li><b>Teach it to walk</b>Correct its drift, camera and speed.</li>
+        <li><b>Teach it to choose</b>Find a route before the energy runs out.</li>
+        <li><b>Teach it to plan</b>Push each device into place, with no undo.</li>
+      </ol>
+    </article>
+    <p class="small">All made in Unity with C#. Galaxy Strike, Royal Run and Rocket Boost began as learning projects and use licensed art packs.</p>
+  </section>
+
+  <section class="patch about" id="about" data-motif="heart">
+    <div class="journal">
+      <div class="page">
+        <img class="taped" loading="lazy" src="assets/aya.webp" width="1104" height="1104" alt="Aya by the sea">
+        <h2>From my journal</h2>
+        <p>I start with a drawing, turn it into a screen, and end with something you can touch.</p>
+        <p>Away from the screen I paint and keep a journal. I like finding beauty in small details, supporting other women in tech, and building on strong foundations.</p>
+        <p>I live in Egypt. My full name is Aya Hany Sheta.</p>
+      </div>
+      <div class="page">
+        <h3>My paint box</h3>
+        <div class="paint" style="--p:#c8203a"><b>Android</b><p>Kotlin, Java, Jetpack Compose, Material You, Coroutines, Room, Retrofit, Dagger Hilt, Firebase, MVVM, clean architecture</p></div>
+        <div class="paint" style="--p:#4a63d8"><b>UI/UX</b><p>Figma, design systems, light and dark themes, Arabic and right-to-left layouts, empty and error states</p></div>
+        <div class="paint" style="--p:#14808a"><b>Games</b><p>Unity 6, C#, URP, Input System, Cinemachine, Timeline, game UI</p></div>
+        <div class="paint" style="--p:#c77a00"><b>Every day</b><p>Android Studio, Git, GitHub</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="patch contact" id="contact" data-motif="heart">
+  <div class="post">
+    <form id="letter">
+      <h2>Write to me</h2>
+      <label>Your name <input name="name" autocomplete="name" required maxlength="80"></label>
+      <label>It is about <select name="topic"><option>An Android app</option><option>A UI/UX design</option><option>A game</option><option>A job</option><option>Just saying hello</option></select></label>
+      <label>Your message <textarea name="text" rows="5" required maxlength="1200"></textarea></label>
+      <button class="btn">Continue in Gmail</button>
+      <p class="small">Your message opens in your own Gmail, ready to send. Nothing is stored here.</p>
+    </form>
+    <div class="address">
+      <canvas class="swatch stamp" data-motif="heart" aria-hidden="true"></canvas>
+      <p>To<br><b>Aya Sheta</b><br><a href="mailto:ayasheta959@gmail.com">ayasheta959@gmail.com</a><br>Egypt</p>
+      <button class="btn line" id="copy">Copy my email</button>
+      <p class="also"><a href="https://www.linkedin.com/in/ayasheta/">LinkedIn</a><a href="https://github.com/AyaSheta13">GitHub</a></p>
+    </div>
+  </div>
+  <p class="small"><a href="#top">Back to the first row</a></p>
+</footer>
+
+<dialog id="viewer"><img alt=""><button class="btn" id="close">Close</button></dialog>
+<script src="knit.js"></script>
+</body>
+</html>
