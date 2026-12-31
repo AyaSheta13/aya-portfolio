@@ -1,20 +1,24 @@
-# Aya Sheta: a knitted portfolio
+# Aya Sheta: follow the scarf
 
-My photo has a red knitted scarf in it, so the whole site is knitted from it. One scarf grows down the page as you scroll, and every section is its own place.
+Live: https://ayasheta13.github.io/aya-portfolio/
+
+In my photo I am wearing a red scarf by the sea. On this site the scarf leaves the photo, catches the wind, and leads you through my work until its last thread. The sky behind it goes from day to sunset to night, and back to morning.
 
 | Section | The idea |
 | --- | --- |
-| Hero | My name and photo knit themselves, row by row. Move over the photo to knit it again. |
-| WorkSim | A walk through one day at a virtual office |
-| Android | A phone that works: open PULSE and Popcorn Time and tap through them |
-| Design | A canvas of frames you can drag around, and Baytna in light, dark and Arabic |
-| Games | A console with cartridges, and a small rocket game drawn in stitches |
-| About | An open journal and a paint box |
-| Contact | A postcard that finishes in your own Gmail |
+| Hero | The scarf flows out of my photo |
+| WorkSim | A walk through a day at a virtual office, moved by your scroll |
+| PULSE | Be the sensor: move up and down and it counts your reps |
+| Popcorn Time | Pop some corn |
+| Practice yarn | Three small apps from when I was learning, each with something to play with |
+| Design | Screens pinned to the scarf, and Baytna, a house whose lights go out as the money runs out |
+| Games | A night arcade, and Ride the Wind, a 30 second game |
+| About | Wet paper you can paint on, and my CV |
+| Contact | A letter with blanks to fill, sent from your own Gmail |
 
 ## How it is made
 
-Plain HTML, CSS and JavaScript, with no framework and no build step. The stitches are drawn on canvas in `knit.js`. Animations turn off for people who ask for reduced motion.
+Plain HTML, CSS and JavaScript, with no framework and no build step. The scarf is one ribbon drawn in WebGL (`scarf.js`). Everything else is in `main.js`. Animations calm down for people who ask for reduced motion.
 
 ## Run it
 
@@ -26,4 +30,4 @@ Then open http://localhost:4173.
 
 ## Credits
 
-WorkSim and How To Train Your AI are team projects. Movie data in Popcorn Time comes from TMDB. Galaxy Strike, Royal Run and Rocket Boost use licensed art packs. Fonts: Baloo Bhaijaan 2 and Readex Pro, from Google Fonts.
+WorkSim and How To Train Your AI are team projects. Movie data in Popcorn Time comes from TMDB. Galaxy Strike, Royal Run and Rocket Boost use licensed art packs. Fonts: Rakkas and Alexandria, from Google Fonts.
