@@ -23,19 +23,20 @@ window.Scarf = (() => {
       float a=smoothstep(1.,edge,av);
       // Fringe
       if(left<74.){ float st=abs(fract(px/7.5+.35*sin(left*.07+floor(px/7.5)*2.1))-.5)*2.; a*=mix(1.,smoothstep(.95,.45,st),smoothstep(74.,66.,left))*smoothstep(0.,6.,left-14.*hash(vec2(floor(px/7.5),3.))); }
+      float knit=smoothstep(90.,460.,s);               // smooth like the photo first, then knitted
       // Folds, lit from the upper left
       float e=.04, sl=(fold(v+e,s)-fold(v-e,s))/(2.*e);
       float sl2=(fold(v,s+6.)-fold(v,s-6.))*.9;
-      float light=.6+.085*sl+.3*sl2+.24*turn-.2*pow(av,7.);
+      float light=mix(.62,.6+.085*sl+.3*sl2+.24*turn,.35+.65*knit)-.2*pow(av,7.);
       // Fine stockinette, each stitch a soft leaning loop
       vec2 c=vec2(px/9.6, s/8.); float m=abs(fract(c.x)-.5)*2.;
       float r=fract(c.y+m*.62); float stitch=smoothstep(0.,.35,r)*smoothstep(1.,.6,r)*smoothstep(0.,.28,m)*smoothstep(1.02,.7,m);
-      light*=.8+.24*stitch;
+      light*=mix(.94,.8+.24*stitch,knit);
       light*=.93+.14*noise(vec2(px*.9,s*.9));          // wool
       vec3 deep=vec3(.17,.012,.035), red=vec3(.62,.03,.075), hi=vec3(.82,.16,.18);
       vec3 col=mix(deep,red,smoothstep(.12,.82,light)); col=mix(col,hi,smoothstep(.86,1.35,light)*.6);
       col*=mix(1.,.82,night); 
-      a*=smoothstep(0.,130.,s);
+      a*=smoothstep(0.,190.,s);
       gl_FragColor=vec4(col*a,a);
     }`;
   const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
@@ -81,6 +82,16 @@ window.Scarf = (() => {
       const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1;
       pts[i].nx = -(b.y - a.y) / l; pts[i].ny = (b.x - a.x) / l;
     }
+    // A bend tighter than the cloth is wide would fold over itself, so pull in its inner edge
+    const bend = pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 5)], b = pts[Math.min(pts.length - 1, i + 5)];
+      return Math.asin(Math.max(-1, Math.min(1, a.nx * b.ny - a.ny * b.nx))) / Math.max(STEP, b.s - a.s);
+    });
+    for (const side of [1, -1]) {
+      const room = bend.map((c, i) => c * side > 0 ? Math.min(1, .8 / (c * side * pts[i].w)) : 1);
+      const low = room.map((_, i) => Math.min(...room.slice(Math.max(0, i - 6), i + 7)));
+      pts.forEach((p, i) => { const n = low.slice(Math.max(0, i - 6), i + 7); p[side > 0 ? 'inR' : 'inL'] = n.reduce((x, y) => x + y) / n.length; });
+    }
     draw(performance.now());
   }
 
@@ -103,7 +114,7 @@ window.Scarf = (() => {
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l;
       const th = p.k * (.95 * Math.sin(p.s * .0033 - t * .55) + .5 * Math.sin(p.s * .0081 + t * .8));
       const w = p.w * (.52 + .48 * Math.abs(Math.cos(th))), turn = Math.sin(th) * .55 + (nx * -.35 + ny * -.5) * .25;
-      for (let j = 0; j <= ACROSS; j++) { const u = j / ACROSS * 2 - 1; v.push(c[0] + nx * w * u, c[1] + ny * w * u, p.s, u, w, turn); }
+      for (let j = 0; j <= ACROSS; j++) { const u = j / ACROSS * 2 - 1, e = w * u * (u > 0 ? p.inR : p.inL); v.push(c[0] + nx * e, c[1] + ny * e, p.s, u, w, turn); }
       if (prevIn) for (let j = 0; j < ACROSS; j++) { const q = n + j, r = q - ACROSS - 1; idx.push(r, r + 1, q, r + 1, q + 1, q); }
       n += ACROSS + 1; prevIn = true;
     }
