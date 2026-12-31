@@ -15,7 +15,7 @@ b { font-weight: 600; }
 .lead { font-size: clamp(19px, 1.75vw, 25px); line-height: 1.4; font-weight: 400; margin: 14px 0 18px; max-width: 34ch; }
 .fine { font-size: 15px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-.skip { position: absolute; left: -999px; z-index: 9; background: var(--wool); padding: 12px 18px; } .skip:focus { left: 8px; top: 8px; }
+.skip { position: absolute; left: 8px; top: -99px; z-index: 9; background: var(--wool); padding: 12px 18px; } .skip:focus { top: 8px; }
 .a { position: absolute; width: 0; height: 0; pointer-events: none; }
 .a.m, .aya span { display: none; }
 section, .hero, .contact { position: relative; }
@@ -91,7 +91,7 @@ nav a:hover { text-decoration: underline; text-decoration-color: var(--red); tex
 .real { position: absolute; inset: 0; } .look.all .real { clip-path: none !important; } .look.all #specs { opacity: 0; } .look.all { cursor: default; }
 #specs { position: absolute; left: 0; top: 0; width: var(--gw); overflow: visible; pointer-events: none; filter: drop-shadow(0 16px 12px rgb(60 15 30 / .35)); transition: opacity .3s; }
 .seen { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 30px; max-width: none; margin: 26px var(--pad) 0; font-size: 20px; }
-.baytna { position: relative; padding: 38vh var(--pad) 27vh; display: grid; grid-template-columns: 1fr 1.15fr auto; gap: 4vw; align-items: center; color: #1b2352; }
+.baytna { position: relative; padding: 38vh var(--pad) 33vh; display: grid; grid-template-columns: 1fr 1.15fr auto; gap: 4vw; align-items: center; color: #1b2352; }
 .baytna h2 { font-size: clamp(50px, 6.6vw, 104px); }
 .spend { display: block; font-weight: 600; margin-top: 24px; } .spend input { display: block; width: 100%; height: 44px; accent-color: var(--red); cursor: ew-resize; }
 #left { font-weight: 400; min-height: 3.3em; }
@@ -159,4 +159,14 @@ dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; margin: 54p
   .toys { grid-template-columns: minmax(0, 1fr); } .toy { min-height: 0; rotate: none; translate: none; }
   dl { gap: 26px; }
 }
+/* Arabic. The photo is cut off at its right edge, so it and the menu keep their sides and the rest turns around. */
+[dir=rtl] body { line-height: 1.8; }
+[dir=rtl] :is(h1, h2, h3, dt) { line-height: 1.2; } [dir=rtl] :is(.told b, .toy .duel) { line-height: 1.2; }
+[dir=rtl] :is(.worksim h2, .pulse h2, .popcorn h2, .toy h3, .tv h3) { line-height: .98; }   /* names that stay in English */
+[dir=rtl] .lead { line-height: 1.6; } [dir=rtl] .hello p { line-height: 1.6; }
+[dir=rtl] :is(.room::before, .room svg) { left: 32%; }
+@media (min-width: 761px) { [dir=rtl] .hello { bottom: 14vh; } }
+[dir=rtl] .btn { margin: 6px 0 6px 6px; } [dir=rtl] .direct button { margin: 0 -14px 0 0; }
+[dir=rtl] .rep { margin: 0 5vw 0 0; } [dir=rtl] .en { direction: ltr; text-align: right; }
+@media (max-width: 760px) { [dir=rtl] .rep { margin: 0; } [dir=rtl] .portrait { --up: max(29svh, 250px); } [dir=rtl] .hello h1 { line-height: 1.05; } [dir=rtl] .about { padding-bottom: 46vh; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }

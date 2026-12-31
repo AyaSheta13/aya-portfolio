@@ -1,6 +1,6 @@
 # Aya Sheta: follow the scarf
 
-Live: https://ayasheta13.github.io/aya-portfolio/
+Live: https://ayasheta13.github.io/aya-portfolio/ (English) and https://ayasheta13.github.io/aya-portfolio/ar.html (Arabic)
 
 In my photo I am wearing a red scarf by the sea. On this site the scarf leaves the photo, catches the wind, and leads you through my work until its last thread. The sky behind it goes from day to sunset to night, and back to morning.
 

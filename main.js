@@ -1,5 +1,6 @@
 'use strict';
 {
+  const AR = document.documentElement.lang === 'ar', say = (en, ar) => AR ? ar : en;
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DPR = Math.min(devicePixelRatio || 1, 2), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -23,7 +24,7 @@
   /* ---------- Titles are blown into place ---------- */
   function blow(h) {
     const text = h.textContent; h.setAttribute('aria-label', text);
-    if (!h.children.length) h.innerHTML = text.split(' ').map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span>${c}</span>`).join('')}</span>`).join(' ');
+    if (!h.children.length) h.innerHTML = text.split(' ').map(w => `<span class="w" aria-hidden="true">${(AR ? [w] : [...w]).map(c => `<span>${c}</span>`).join('')}</span>`).join(' ');
     const L = $$('.w span', h);
     L.forEach((s, i) => s.animate([{ transform: `translate(${90 + Math.random() * 160}px, ${Math.random() * 120 - 80}px) rotate(${Math.random() * 70 - 20}deg)`, opacity: 0 }, { transform: 'translate(-7px, 0) rotate(-3deg)', opacity: 1, offset: .72 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: i * Math.min(34, 750 / L.length), easing: 'cubic-bezier(.15,.75,.3,1)', fill: 'backwards' }));
   }
@@ -41,7 +42,7 @@
   };
   const goTo = i => { const f = frames[clamp(i, 0, frames.length - 1)]; film.scrollTo({ left: f.offsetLeft - (film.clientWidth - f.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
   film.addEventListener('scroll', () => { const c = film.scrollLeft + film.clientWidth / 2; show(frames.map((f, i) => [Math.abs(f.offsetLeft + f.offsetWidth / 2 - c), i]).sort((a, b) => a[0] - b[0])[0][1]); }, { passive: true });
-  film.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); goTo(day + d); } });
+  film.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); goTo(day + (AR ? -d : d)); } });
   stops.forEach((b, i) => b.addEventListener('click', () => goTo(i))); frames.forEach((f, i) => f.addEventListener('click', () => goTo(i)));
   show(0);
 
@@ -54,7 +55,7 @@
     else if (up && target < .28) {
       up = false; reps = reps >= 8 ? 1 : reps + 1; $('#reps').textContent = reps;
       if (!calm) $('#reps').animate([{ transform: 'scale(1.22) rotate(-4deg)' }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
-      repText.textContent = reps === 8 ? 'Set done. That is how PULSE feels.' : 'Good. Again.';
+      repText.textContent = reps === 8 ? say('Set done. That is how PULSE feels.', 'اكتملت المجموعة. هذا هو إحساس PULSE.') : say('Good. Again.', 'ممتاز. مرة أخرى.');
     }
   };
   rep.addEventListener('pointermove', e => { const b = rep.getBoundingClientRect(); move(1 - (e.clientY - b.top - b.height * .15) / (b.height * .7)); });
@@ -101,7 +102,7 @@
   const aimAt = e => { const b = look.getBoundingClientRect(); touched = true; want = { x: e.clientX - b.left, y: e.clientY - b.top }; if (calm) wear(want.x, want.y); };
   look.addEventListener('pointermove', aimAt); look.addEventListener('pointerdown', aimAt);
   look.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); touched = true; want = { x: clamp((want || at).x + d[0] * 50, 0, look.clientWidth), y: clamp((want || at).y + d[1] * 50, 0, look.clientHeight) }; if (calm) { at = want; wear(want.x, want.y); } });
-  $('#off').addEventListener('click', e => { const on = look.classList.toggle('all'); e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Back to the glasses' : 'Show it all'; $('#seen').textContent = on ? 'WorkSim, PULSE and Baytna' : seen; });
+  $('#off').addEventListener('click', e => { const on = look.classList.toggle('all'); e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? say('Back to the glasses', 'العودة إلى النظارة') : say('Show it all', 'عرض الكل'); $('#seen').textContent = on ? say('WorkSim, PULSE and Baytna', 'WorkSim وPULSE وبيتنا') : seen; });
   const rest = () => { const W = look.clientWidth, H = look.clientHeight; at = want = { x: W * .3, y: H * .5 }; wear(at.x, at.y); };
   if (!calm) watch(look, t => {
     if (!at) return; if (!touched) want = { x: look.clientWidth * (.5 + .36 * Math.sin(t / 3800 - .6)), y: look.clientHeight * (.5 + .14 * Math.sin(t / 2300)) };
@@ -115,14 +116,14 @@
     for (const r of rooms) {
       const left = clamp(1 - v / 100 * r.dataset.r), b = +r.dataset.b, name = $('b', r).textContent.toLowerCase();
       r.style.setProperty('--l', left < .02 ? 0 : (.22 + .78 * left ** .7).toFixed(3));
-      $('span', r).textContent = left < .02 ? 'Empty' : `${(Math.round(left * b / 50) * 50).toLocaleString('en')} left`;
+      $('span', r).textContent = left < .02 ? say('Empty', 'انتهت') : say('', 'الباقي ') + (Math.round(left * b / 50) * 50).toLocaleString('en') + say(' left', '');
       if (left < .02) gone.push(name); else if (left < .3) low.push(name);
     }
-    $('#left').textContent = gone.length === rooms.length ? 'The whole house is dark. See you at payday.' : gone.length ? `No money left for the ${gone.join(', ')}. The light is off.` : low.length ? `The ${low.join(', ')} light is getting low.` : 'Every room is lit.';
+    $('#left').textContent = AR ? (gone.length === rooms.length ? 'البيت كله مظلم. الموعد يوم القبض.' : gone.length ? `انتهت ميزانية ${gone.join(' و')}، وانطفأ النور.` : low.length ? `النور يخفت في ${low.join(' و')}.` : 'كل الغرف مضاءة.') : gone.length === rooms.length ? 'The whole house is dark. See you at payday.' : gone.length ? `No money left for the ${gone.join(', ')}. The light is off.` : low.length ? `The ${low.join(', ')} light is getting low.` : 'Every room is lit.';
   };
   $('#spend').addEventListener('input', e => spend(+e.target.value)); spend(12);
   const themes = $$('.themes button');
-  for (const b of themes) b.addEventListener('click', () => { themes.forEach(o => o.setAttribute('aria-pressed', o === b)); const im = $('#theme'); im.src = `assets/baytna-${b.dataset.t}.webp`; im.alt = `Baytna home screen, ${b.textContent}`; });
+  for (const b of themes) b.addEventListener('click', () => { themes.forEach(o => o.setAttribute('aria-pressed', o === b)); const im = $('#theme'); im.src = `assets/baytna-${b.dataset.t}.webp`; im.alt = say('Baytna home screen, ', 'الشاشة الرئيسية في بيتنا، ') + b.textContent; });
 
   /* ---------- Games: four small screens ---------- */
   const big = $('#big'), bigv = $('#bigv'), tvs = $$('.screen video');
@@ -147,12 +148,12 @@
   const MAIL = 'ayasheta959@gmail.com';
   $('#letter').addEventListener('submit', e => {
     e.preventDefault(); const d = new FormData(e.target), q = encodeURIComponent, topic = d.get('topic');
-    const su = q(`About ${topic}, from ${d.get('name')}`), body = q(`Dear Aya,\r\n\r\n${d.get('text')}\r\n\r\n${d.get('name')}`);
+    const su = q(say(`About ${topic}, from ${d.get('name')}`, `بخصوص: ${topic}، من ${d.get('name')}`)), body = q(`${say('Dear Aya,', 'عزيزتي آية،')}\r\n\r\n${d.get('text')}\r\n\r\n${d.get('name')}`);
     Scarf.gust(2);
     if (matchMedia('(pointer: coarse)').matches) location.href = `mailto:${MAIL}?subject=${su}&body=${body}`;
     else window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${su}&body=${body}`, '_blank', 'noopener');
   });
-  $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(MAIL); b.textContent = 'Copied'; } catch { b.textContent = 'Select it and copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 2500); });
+  $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(MAIL); b.textContent = say('Copied', 'تم النسخ'); } catch { b.textContent = say('Select it and copy', 'النسخ يدويًا من العنوان'); } setTimeout(() => { b.textContent = say('Copy', 'نسخ'); }, 2500); });
 
   /* ---------- Start ---------- */
   const scroll = () => { sky(); spread(); };
@@ -171,13 +172,13 @@
 
 /* Small learning apps: three toys */
 {
-  const q = s => document.querySelector(s), names = ['Rock', 'Paper', 'Scissors'];
+  const q = s => document.querySelector(s), AR = document.documentElement.lang === 'ar', names = AR ? ['الحجر', 'الورقة', 'المقص'] : ['Rock', 'Paper', 'Scissors'];
   let you = 0, site = 0;
   q('#moves').onclick = e => {
     const m = e.target.dataset.m; if (m === undefined) return;
     const r = Math.floor(Math.random() * 3), d = (m - r + 3) % 3;
     if (d === 1) you++; if (d === 2) site++;
-    q('#duel').textContent = `I chose ${names[r].toLowerCase()}.\n${['A tie', 'You win', 'I win'][d]}\n${you} : ${site}`;
+    q('#duel').textContent = AR ? `اخترتُ ${names[r]}\n${['تعادل', 'الفوز لك', 'الفوز لي'][d]}\nأنت ${you}، أنا ${site}` : `I chose ${names[r].toLowerCase()}.\n${['A tie', 'You win', 'I win'][d]}\n${you} : ${site}`;
   };
   const show = (phone, n) => {
     [...phone.children].forEach((im, i) => im.classList.toggle('on', i === n));
